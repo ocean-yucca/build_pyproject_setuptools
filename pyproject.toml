@@ -1,0 +1,88 @@
+##################### Defines how the project should be built ###################
+# pip install .
+[build-system]
+requires = ["setuptools>=61.0", "wheel"] # install packages for building
+build-backend = "setuptools.build_meta"
+
+# Project Metadata
+[project]
+name = "linlangleyprimecosmos" # name used for pip install/uninstall
+version = "0.1.0"
+description = "A simple project with one dependency"
+authors = [
+    { name = "Fname Lname", email = "fname.lname@example.com" }
+]
+
+requires-python = ">=3.9" # define Python version
+
+dependencies = [ # replace requirements.txt
+    "requests>=2.0",
+    "numpy>=1.24",
+    "pandas>=2.0,<3.0",
+    "dash"
+]
+
+[project.scripts]
+primegen = "primepackage.generator:main"
+
+############################## define extras ###########################
+[project.optional-dependencies]
+
+# pip install .[test]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "isort>=5.12",
+    "mypy>=1.0",
+    "pre-commit>=3.0"
+]
+
+# pip install .[build]
+build = [
+    "build>=1.0",
+    "twine>=4.0"
+]
+
+# pip install .[docs], install with docs tools
+docs = [
+    "sphinx>=7.0",           # documentation generator
+    "furo>=2023.8.19"        # Sphinx theme
+]
+
+# Provides metadata links
+[project.urls]
+Homepage = "https://example.com"
+Documentation = "https://example.com/docs"
+Repository = "https://github.com/username/my-expanded-project"
+Issues = "https://github.com/username/my-expanded-project/issues"
+Changelog = "https://example.com/changelog"
+
+######################### Tool configuration specification #######################
+# define package location
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true # include data
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+my_package = ["data/*.json"] # define ddata location for wheel
+
+# [tool.<tool-name>], tool-specific configuration
+# code formatter
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+skip-string-normalization = true
+
+# import sort
+[tool.isort]
+profile = "black"
+line_length = 88
+
+# pytest
+[tool.pytest.ini_options]
+testpaths = ["test"]
+addopts = "-ra -q"
